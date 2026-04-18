@@ -1,5 +1,5 @@
 export const predictNews = async (text) => {
-  const response = await fetch('http://localhost:5000/api/predict', {
+  const response = await fetch('https://truthlens-api-fcsc.onrender.com/api/predict', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text })
@@ -8,17 +8,17 @@ export const predictNews = async (text) => {
 };
 
 export const getLiveNews = async (category = 'general') => {
-  const response = await fetch(`http://localhost:5000/api/live?category=${category}`);
+  const response = await fetch(`https://truthlens-api-fcsc.onrender.com/api/live?category=${category}`);
   return response.json();
 };
 
 export const searchNews = async (query) => {
-  const response = await fetch(`http://localhost:5000/api/search?q=${encodeURIComponent(query)}`);
+  const response = await fetch(`https://truthlens-api-fcsc.onrender.com/api/search?q=${encodeURIComponent(query)}`);
   return response.json();
 };
 
 export const scrapeUrl = async (url) => {
-  const response = await fetch('http://localhost:5000/api/scrape', {
+  const response = await fetch('https://truthlens-api-fcsc.onrender.com/api/scrape', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ url })
