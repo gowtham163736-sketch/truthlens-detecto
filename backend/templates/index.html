@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthLens - AI-Powered Authenticity Check</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div id="root">
+        <header>
+            <h1>TruthLens</h1>
+            <div class="subtitle">AI-Powered Fake News Detection using Linear SVC</div>
+        </header>
+
+        <main>
+            <div id="inputContainer" class="glass-container">
+                <h2 style="margin-top: 0; margin-bottom: 1rem;">Check an Article</h2>
+                <textarea 
+                    id="textInput"
+                    rows="6" 
+                    placeholder="Paste your news excerpt here to mathematically verify its authenticity."></textarea>
+                <button id="checkBtn" class="btn">
+                    <span id="loader" class="loader"></span>
+                    <span id="btnText">Analyze Authenticity</span>
+                </button>
+            </div>
+
+            <div id="resultContainer" class="glass-container">
+                <h2 id="resultTitle"></h2>
+                
+                <div style="margin-top: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong style="color: var(--text-muted)">Analysis Certainty</strong>
+                        <strong id="confidenceText"></strong>
+                    </div>
+                    <div class="confidence-bar">
+                        <div id="confidenceFill" class="confidence-fill"></div>
+                    </div>
+                </div>
+                
+                <div id="explainability" style="margin-top: 2rem;">
+                    <h4 style="color: var(--text-muted); margin-bottom: 0;">Linguistic Indicators (Feature Importance):</h4>
+                    <div id="badgesContainer" class="badges">
+                        <!-- badges dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="liveNewsContainer" class="glass-container" style="margin-top: 2rem;">
+                <h2 style="margin-top: 0; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px;">
+                    🇮🇳 India Live News
+                    <span id="liveNewsLoader" class="loader" style="display: none;"></span>
+                </h2>
+
+                <!-- Category Tabs -->
+                <div class="category-tabs">
+                    <button class="cat-btn active" data-cat="general">🌐 General</button>
+                    <button class="cat-btn" data-cat="technology">💻 Tech</button>
+                    <button class="cat-btn" data-cat="business">📈 Business</button>
+                    <button class="cat-btn" data-cat="sports">🏏 Sports</button>
+                    <button class="cat-btn" data-cat="science">🔬 Science</button>
+                    <button class="cat-btn" data-cat="health">🏥 Health</button>
+                    <button class="cat-btn" data-cat="entertainment">🎬 Entertainment</button>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="news-search-bar">
+                    <input id="newsSearch" type="text" placeholder="Search Indian news (e.g. 'ISRO', 'Budget 2025', 'IPL')..." />
+                    <button id="newsSearchBtn" class="btn" style="padding: 0.75rem 1.25rem; white-space: nowrap;">🔍 Search</button>
+                </div>
+
+                <div id="newsList" class="news-list">
+                    <!-- News items populated here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
